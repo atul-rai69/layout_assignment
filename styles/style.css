@@ -1,0 +1,342 @@
+body{
+    margin: 0;
+}
+*{
+    box-sizing: border-box;
+    font-family: 'Merriweather Sans', 'Source Sans Pro',  Arial, Helvetica, sans-serif;
+}
+
+header{
+  position: relative;                
+  background-image: url('../images/bg-masthead.jpg'); 
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #fff;
+  width: 100%;
+  min-height: 100vh;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+  padding-top: clamp(0.5rem, 2vw, 1rem);                    
+}
+
+header::before{
+  content: "";
+  position: absolute;
+  inset: 0;           
+  background: rgba(107, 79, 53, 0.5);
+  z-index: 1;                     
+}
+
+header > * {
+  
+  z-index: 2;
+}
+
+
+.nav-list{
+    display: flex;
+    justify-content: flex-end;
+    gap:clamp(1rem, 3vw, 1.5rem);
+    padding-top: clamp(0.5rem, 2vw, 1rem);
+    margin: 0;
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(100%, 1200px);
+    padding-inline: clamp(1rem, 4vw, 2rem);
+    z-index: 999;
+    list-style-type: none;
+}
+
+.menu-button{
+    display: none;
+}
+@media (max-width: 600px) {
+    .menu-button{
+        display: block;
+    }
+    .nav-option{
+        display: none;
+    }
+}
+.nav-list .logo{
+    margin-right: auto;
+}
+
+.nav-list a{
+    text-decoration: none;
+    color: white;
+    font-size: clamp(0.9rem, 2vw, 1rem);
+    font-weight: 400;
+}
+.nav-list a:hover{
+    color: #f4623a;
+}
+.underline {
+  width: 3.43rem;
+  height: 3px;
+  background-color: #f4623a;
+  margin: 8px auto 0;
+  border-radius: 2px;
+}
+
+
+.hero{
+    max-width: 800px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-block: clamp(5rem, 12vw, 8rem);;
+    margin: auto;
+    position: relative;
+}
+.hero h1{
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    margin-bottom: 0.5rem;
+    margin-top: clamp(2rem, 8vw, 3rem);
+    text-align: center;
+}
+.hero h3{
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    color: #DDF1FA;
+    text-align: center;
+}
+.hero button{
+    text-decoration: none;
+    border: none;
+    font-size: clamp(0.8rem, 2vw, 0.9rem);
+    background-color: #f4623a;
+    color: white;
+    border-radius: 100px;
+    padding: clamp(0.9rem, 2vw, 1.4rem) clamp(1.5rem, 4vw, 2.2rem);
+    margin-top: clamp(1.5rem, 5vw, 2.3rem);
+    cursor: pointer;
+}
+
+.getting_started_container{
+    width: 100%;
+    padding-block: clamp(4rem, 12vw, 7rem); 
+    padding-inline: clamp(1rem, 12vw, 23rem);
+    background-color: #f4623a;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+.underline_white{
+  width: 3.4rem;
+  height: 3px;
+  background-color: white;
+  color: white;
+  margin-top: 0.5rem;;
+  border-radius: 2px;
+}
+.getting_started_container h2{
+    font-size: clamp(1.5rem, 4vw, 2rem);;
+    text-align: center;
+    color: white;
+    margin-bottom: 1.25rem;
+}
+.getting_started_container p{
+    font-size: clamp(1rem, 2.5vw, 1.06rem);
+    text-align: center;
+    color: #DDF1FA;
+    max-width: 50rem;
+}
+.getting_started_container button{
+    text-decoration: none;
+    border: none;
+    font-size: clamp(0.85rem, 1.8vw, 0.9rem);
+    padding: clamp(0.9rem, 2vw, 1.4rem) clamp(1.2rem, 3vw, 2.25rem);
+    background-color: white;
+    color: black;
+    border-radius: 100px;
+    margin-top: clamp(1rem, 3vw, 2.3rem);
+}
+
+
+.services_container{
+    padding-top: clamp(3rem, 8vw, 6.25rem);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+    color: black;
+}
+.services_container h2{
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    color: black;
+}
+.cards_container{
+    max-width: 76rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    place-items: center;  
+    grid-auto-rows: 1fr;
+    gap: clamp(1.5rem, 4vw, 3.4rem);
+    padding-block: clamp(3rem, 10vw, 7rem);
+}
+
+@media (max-width: 900px) {
+    .cards_container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .cards_container {
+        grid-template-columns: 1fr;
+    }
+}
+
+.card{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    height: 100%;
+    
+    padding-inline: 1rem;
+}
+.card .svg_container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 45px;
+    width: 45px;
+    background-color: #f4623a;
+    margin-bottom: 1rem;
+}
+.card h2{
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    text-align: center;
+    margin-top: 1rem;
+}
+.card p{
+    font-size: clamp(0.9rem, 2.2vw, 1rem);
+    text-align: center;
+    color: #4B3463;
+    margin-top: 0.5rem;
+}
+
+.img_gallery{
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+}
+.img_gallery img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.download_section{
+    width: 100%;
+    padding-top: clamp(60px, 12vw, 107px);
+    padding-bottom: clamp(70px, 14vw, 130px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #212529;
+    color: white;
+}
+
+.download_section button{
+    text-decoration: none;
+    border: none;
+    font-size: clamp(12px, 1.2vw, 14px);
+    padding: clamp(14px, 2.5vw, 23px) clamp(22px, 3vw, 36px);
+    background-color: white;
+    color: black;
+    border-radius: 100px;
+}
+
+.download_section h2{
+    font-size: clamp(22px, 3vw, 32px);
+    text-align: center;
+}
+
+.get_in_touch_wrapper{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: white;
+    color: black;
+}
+.get_in_touch_container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    max-width: 590px;
+    padding-top: clamp(60px, 12vw, 110px);
+    padding-bottom: clamp(70px, 14vw, 125px);
+}
+.get_in_touch_container h2{
+    text-align: center;
+    font-size: clamp(22px, 3vw, 32px);
+    margin-bottom: 20px;
+}
+.get_in_touch_container p{
+    font-size: clamp(14px, 2vw, 18px);
+    text-align: center;
+}
+.get_in_touch_container form{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: clamp(12px, 2vw, 18px);
+    padding-top: clamp(30px, 8vw, 50px);
+    padding-bottom: clamp(30px, 8vw, 50px);
+}
+
+form input {
+    border: 2px solid #DDF1FA;
+    height: clamp(45px, 8vw, 60px);
+    width: 100%;
+    border-radius: 5px;
+    font-size: clamp(14px, 2vw, 16px);
+    padding: 0 12px;
+}
+form textarea{
+    height: clamp(120px, 20vw, 164px);
+    border: 2px solid #DDF1FA;
+    border-radius: 5px;
+    font-size: clamp(14px, 2vw, 16px);
+    padding: 12px
+}
+
+form button{
+    text-decoration: none;
+    border: none;
+    font-size: clamp(12px, 1.8vw, 14px);
+    width: 100%;
+    padding: clamp(16px, 3vw, 23px) clamp(24px, 4vw, 36px);
+    background-color: #f4623a;
+    color: black;
+    border-radius: 100px;
+    color: white;
+}
+
+footer{
+    width: 100%;
+    padding: clamp(25px, 6vw, 45px) 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #F8F9FA;
+}
+footer p{
+    text-align: center;
+    font-size: clamp(14px, 2.2vw, 16px);
+    color: #bbc5c9;
+}
